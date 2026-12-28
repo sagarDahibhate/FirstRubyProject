@@ -1,0 +1,474 @@
+<main class="welcome-page">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <section class="welcome-card" aria-labelledby="welcome-title">
+    <div class="content">
+      <div class="brand">
+        <span class="brand-mark">R</span>
+        <span>Ruby on Rails</span>
+      </div>
+
+      <p class="eyebrow"><span></span> Your journey starts here</p>
+
+      <h1 id="welcome-title">
+        Welcome to
+        <strong>Ruby on Rails</strong>
+      </h1>
+
+      <p class="subtitle">
+        Build expressive, powerful web applications with the framework that makes developers happy.
+      </p>
+
+      <div class="actions">
+        <a class="button button-primary" href="https://guides.rubyonrails.org/getting_started.html" target="_blank" rel="noreferrer">
+          Start building
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="button button-secondary" href="https://rubyonrails.org/" target="_blank" rel="noreferrer">
+          Explore Rails
+        </a>
+        <%= link_to "About", about_path, class: "button button-secondary" %>
+      </div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        Application running
+        <span class="status-line"></span>
+        Rails
+      </div>
+    </div>
+
+    <div class="artwork" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+
+      <svg class="rail-art" viewBox="0 0 620 620" role="img">
+        <defs>
+          <linearGradient id="railRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff6b68"/>
+            <stop offset="1" stop-color="#c91f2b"/>
+          </linearGradient>
+          <linearGradient id="railDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5e6678"/>
+            <stop offset="1" stop-color="#171a24"/>
+          </linearGradient>
+          <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#090a0f" flood-opacity=".42"/>
+          </filter>
+        </defs>
+
+        <g filter="url(#shadow)" transform="translate(310 310)">
+          <ellipse rx="205" ry="205" fill="none" stroke="#f4d9cf" stroke-opacity=".12" stroke-width="2"/>
+          <ellipse rx="170" ry="170" fill="none" stroke="#f4d9cf" stroke-opacity=".18" stroke-width="2"/>
+
+          <g transform="rotate(-14)">
+            <rect x="-30" y="-195" width="60" height="390" rx="30" fill="url(#railDark)"/>
+            <rect x="-30" y="-195" width="60" height="390" rx="30" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+
+            <path d="M-18 -170 L18 -170 L18 170 L-18 170 Z" fill="url(#railRed)" opacity=".95"/>
+            <path d="M-7 -170 L7 -170 L7 170 L-7 170 Z" fill="#ffb3a7" opacity=".45"/>
+
+            <g fill="#ef6a64">
+              <rect x="-42" y="-128" width="84" height="12" rx="6"/>
+              <rect x="-42" y="-72" width="84" height="12" rx="6"/>
+              <rect x="-42" y="-16" width="84" height="12" rx="6"/>
+              <rect x="-42" y="40" width="84" height="12" rx="6"/>
+              <rect x="-42" y="96" width="84" height="12" rx="6"/>
+              <rect x="-42" y="152" width="84" height="12" rx="6"/>
+            </g>
+
+            <circle cx="0" cy="-195" r="43" fill="#f7eee7"/>
+            <circle cx="0" cy="-195" r="25" fill="#e63b45"/>
+            <circle cx="0" cy="-195" r="8" fill="#f7eee7"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="spark spark-one"></div>
+      <div class="spark spark-two"></div>
+      <div class="spark spark-three"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+  :root {
+    --cream: #f7eee7;
+    --ink: #171a24;
+    --red: #d9343f;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #171a24;
+  }
+
+  .welcome-page {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 32px;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(245, 127, 108, .2), transparent 24rem),
+      radial-gradient(circle at 85% 85%, rgba(232, 57, 69, .16), transparent 28rem),
+      #171a24;
+  }
+
+  .welcome-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+      linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black, transparent 75%);
+  }
+
+  .ambient {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+  }
+
+  .ambient-one {
+    width: 480px;
+    height: 480px;
+    left: -260px;
+    bottom: -260px;
+  }
+
+  .ambient-two {
+    width: 620px;
+    height: 620px;
+    right: -380px;
+    top: -390px;
+  }
+
+  .welcome-card {
+    position: relative;
+    z-index: 1;
+    width: min(1180px, 100%);
+    min-height: min(720px, calc(100vh - 64px));
+    display: grid;
+    grid-template-columns: 52% 48%;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 28px;
+    background: var(--cream);
+    box-shadow: 0 35px 90px rgba(0,0,0,.36);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(40px, 6vw, 82px);
+  }
+
+  .brand {
+    position: absolute;
+    top: 38px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #343947;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .brand-mark {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 10px;
+    color: white;
+    background: var(--red);
+    font-family: Georgia, serif;
+    font-size: 21px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 42px 0 18px;
+    color: #8b4b50;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 5px rgba(217,52,63,.1);
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(54px, 6vw, 82px);
+    font-weight: 500;
+    line-height: .96;
+    letter-spacing: -.055em;
+  }
+
+  h1 strong {
+    display: block;
+    color: var(--red);
+    font-weight: 500;
+  }
+
+  .subtitle {
+    max-width: 520px;
+    margin: 26px 0 32px;
+    color: #656d7b;
+    font-size: clamp(17px, 1.8vw, 20px);
+    line-height: 1.65;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .button {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+
+  .button:hover {
+    transform: translateY(-3px);
+  }
+
+  .button-primary {
+    color: white;
+    background: var(--red);
+    box-shadow: 0 14px 28px rgba(217,52,63,.22);
+  }
+
+  .button-primary:hover {
+    background: #c92a35;
+  }
+
+  .button-secondary {
+    color: #454b57;
+    border: 1px solid rgba(23,26,36,.1);
+    background: rgba(255,255,255,.55);
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 38px;
+    color: #777f8d;
+    font-size: 12px;
+    font-weight: 750;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #32a875;
+    box-shadow: 0 0 0 5px rgba(50,168,117,.1);
+  }
+
+  .status-line {
+    width: 1px;
+    height: 13px;
+    margin: 0 4px;
+    background: rgba(23,26,36,.12);
+  }
+
+  .artwork {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.04), transparent 45%),
+      #232735;
+  }
+
+  .artwork::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 43%, rgba(255,180,150,.14), transparent 22%),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: auto, 42px 42px, 42px 42px;
+  }
+
+  .rail-art {
+    position: absolute;
+    z-index: 2;
+    width: 112%;
+    height: 112%;
+    left: -5%;
+    top: -6%;
+  }
+
+  .sun {
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f7b6a7, #e96964);
+    opacity: .16;
+    filter: blur(1px);
+  }
+
+  .orbit {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 50%;
+  }
+
+  .orbit-one {
+    width: 390px;
+    height: 390px;
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit-two {
+    width: 500px;
+    height: 500px;
+    transform: translate(-50%, -50%);
+  }
+
+  .spark {
+    position: absolute;
+    z-index: 3;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffafa2;
+    box-shadow: 0 0 18px #ffafa2;
+  }
+
+  .spark-one { right: 16%; top: 18%; }
+  .spark-two { left: 12%; bottom: 23%; width: 4px; height: 4px; }
+  .spark-three { right: 22%; bottom: 13%; width: 5px; height: 5px; }
+
+  @media (max-width: 900px) {
+    .welcome-page {
+      padding: 16px;
+    }
+
+    .welcome-card {
+      min-height: calc(100vh - 32px);
+      grid-template-columns: 1fr;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      justify-content: center;
+      padding: 90px 34px 42px;
+      background: linear-gradient(90deg, rgba(247,238,231,.98) 58%, rgba(247,238,231,.78));
+    }
+
+    .artwork {
+      position: absolute;
+      inset: 0;
+      opacity: .42;
+    }
+
+    .rail-art {
+      width: 75%;
+      height: 75%;
+      left: 42%;
+      top: 18%;
+    }
+
+    .brand {
+      top: 28px;
+    }
+
+    h1 {
+      max-width: 620px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .welcome-card {
+      border-radius: 20px;
+    }
+
+    .content {
+      padding: 82px 22px 32px;
+      background: rgba(247,238,231,.91);
+    }
+
+    .eyebrow {
+      margin-top: 25px;
+    }
+
+    h1 {
+      font-size: clamp(46px, 15vw, 62px);
+    }
+
+    .subtitle {
+      font-size: 16px;
+      margin: 20px 0 26px;
+    }
+
+    .actions {
+      flex-direction: column;
+    }
+
+    .button {
+      width: 100%;
+    }
+
+    .status {
+      margin-top: 28px;
+    }
+
+    .rail-art {
+      width: 110%;
+      height: 110%;
+      left: 22%;
+      top: 25%;
+      opacity: .7;
+    }
+  }
+</style>

@@ -1,0 +1,368 @@
+<% content_for :title, "About | Ruby on Rails" %>
+
+<main class="about-page">
+  <nav class="about-nav" aria-label="Main navigation">
+    <%= link_to root_path, class: "about-brand", aria: { label: "Ruby on Rails home" } do %>
+      <span class="about-brand-mark">R</span>
+      <span>Rails</span>
+    <% end %>
+
+    <div class="about-nav-links">
+      <%= link_to "Home", root_path %>
+      <%= link_to "About", about_path, class: "active", aria: { current: "page" } %>
+    </div>
+  </nav>
+
+  <section class="about-hero">
+    <div class="about-copy">
+      <p class="about-eyebrow"><span></span> About Ruby on Rails</p>
+      <h1>Build for the <strong>whole journey.</strong></h1>
+      <p class="about-lead">
+        Ruby on Rails is a full-stack framework that helps teams turn ideas into
+        reliable applications, with less repetition and more room for creativity.
+      </p>
+
+      <div class="about-actions">
+        <a class="about-button about-button-primary" href="https://guides.rubyonrails.org/" target="_blank" rel="noreferrer">
+          Read the guides <span aria-hidden="true">→</span>
+        </a>
+        <%= link_to "Back home", root_path, class: "about-button about-button-secondary" %>
+      </div>
+    </div>
+
+    <aside class="about-panel" aria-label="Framework principles">
+      <div class="about-panel-heading">
+        <span>Built around</span>
+        <span class="about-panel-number">03</span>
+      </div>
+
+      <div class="principle">
+        <span class="principle-number">01</span>
+        <div>
+          <h2>Convention over configuration</h2>
+          <p>Make the common path effortless, so you can focus on what makes your product unique.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <span class="principle-number">02</span>
+        <div>
+          <h2>Developer happiness</h2>
+          <p>Choose readable code, thoughtful defaults, and tools that keep work moving naturally.</p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <span class="principle-number">03</span>
+        <div>
+          <h2>Fast from idea to launch</h2>
+          <p>Move from a first concept to a complete, production-ready application.</p>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<style>
+  :root {
+    --about-cream: #f7eee7;
+    --about-ink: #171a24;
+    --about-red: #d9343f;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .about-page {
+    min-height: 100vh;
+    overflow: hidden;
+    color: var(--about-ink);
+    background:
+      radial-gradient(circle at 5% 15%, rgba(245, 127, 108, .18), transparent 22rem),
+      linear-gradient(135deg, #fffaf6 0%, var(--about-cream) 100%);
+  }
+
+  .about-nav {
+    width: min(1180px, calc(100% - 48px));
+    height: 92px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .about-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--about-ink);
+    font-size: 15px;
+    font-weight: 850;
+    text-decoration: none;
+  }
+
+  .about-brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: #fff;
+    background: var(--about-red);
+    font-family: Georgia, serif;
+    font-size: 22px;
+  }
+
+  .about-nav-links {
+    display: flex;
+    gap: 8px;
+  }
+
+  .about-nav-links a {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 16px;
+    border-radius: 9px;
+    color: #69707d;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .about-nav-links a.active {
+    color: var(--about-red);
+    background: rgba(217, 52, 63, .08);
+  }
+
+  .about-hero {
+    width: min(1180px, calc(100% - 48px));
+    min-height: calc(100vh - 124px);
+    margin: 0 auto 32px;
+    display: grid;
+    grid-template-columns: 58% 42%;
+    overflow: hidden;
+    border: 1px solid rgba(23, 26, 36, .08);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .48);
+    box-shadow: 0 32px 80px rgba(84, 57, 48, .12);
+  }
+
+  .about-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(44px, 7vw, 88px);
+  }
+
+  .about-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    color: #965159;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .about-eyebrow span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--about-red);
+    box-shadow: 0 0 0 5px rgba(217, 52, 63, .1);
+  }
+
+  .about-copy h1 {
+    max-width: 650px;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(58px, 7vw, 92px);
+    font-weight: 500;
+    line-height: .92;
+    letter-spacing: -.06em;
+  }
+
+  .about-copy h1 strong {
+    display: block;
+    color: var(--about-red);
+    font-weight: 500;
+  }
+
+  .about-lead {
+    max-width: 580px;
+    margin: 28px 0 34px;
+    color: #656d7b;
+    font-size: clamp(17px, 1.8vw, 20px);
+    line-height: 1.65;
+  }
+
+  .about-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .about-button {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  .about-button:hover {
+    transform: translateY(-3px);
+  }
+
+  .about-button-primary {
+    color: #fff;
+    background: var(--about-red);
+    box-shadow: 0 14px 28px rgba(217, 52, 63, .22);
+  }
+
+  .about-button-secondary {
+    color: #454b57;
+    border: 1px solid rgba(23, 26, 36, .1);
+    background: rgba(255, 255, 255, .66);
+  }
+
+  .about-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px clamp(32px, 4vw, 54px);
+    color: #f8f3ef;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(255, 169, 149, .12), transparent 14rem),
+      linear-gradient(145deg, #282c39, #171a24);
+  }
+
+  .about-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    color: #aeb3bf;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  .about-panel-number {
+    color: #ff9e91;
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    padding: 26px 0;
+    border-top: 1px solid rgba(255, 255, 255, .09);
+  }
+
+  .principle-number {
+    color: #e66a68;
+    font-family: Georgia, serif;
+    font-size: 14px;
+  }
+
+  .principle h2 {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(21px, 2vw, 27px);
+    font-weight: 500;
+  }
+
+  .principle p {
+    margin: 0;
+    color: #adb3c0;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .about-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .about-copy {
+      min-height: 520px;
+    }
+
+    .about-panel {
+      padding-top: 38px;
+      padding-bottom: 38px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-nav,
+    .about-hero {
+      width: calc(100% - 28px);
+    }
+
+    .about-nav {
+      height: 78px;
+    }
+
+    .about-brand > span:last-child {
+      display: none;
+    }
+
+    .about-nav-links a {
+      padding: 0 12px;
+    }
+
+    .about-hero {
+      min-height: calc(100vh - 94px);
+      margin-bottom: 14px;
+      border-radius: 20px;
+    }
+
+    .about-copy {
+      min-height: 500px;
+      padding: 44px 22px;
+    }
+
+    .about-copy h1 {
+      font-size: clamp(48px, 15vw, 64px);
+    }
+
+    .about-lead {
+      font-size: 16px;
+      margin: 22px 0 26px;
+    }
+
+    .about-actions {
+      flex-direction: column;
+    }
+
+    .about-button {
+      width: 100%;
+    }
+
+    .about-panel {
+      padding: 34px 22px;
+    }
+  }
+</style>
